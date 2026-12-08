@@ -1,0 +1,16 @@
+Second Use — a drug-repurposing scout
+
+The idea is credited to Wes Cecil, from his lecture "The Ethics of
+Artificial Intelligence" (2022). An idea is not property; the credit is
+given because it is due.
+
+The implementation (code in tool/, documentation, and the built database
+in data/) is released under the Creative Commons
+Attribution-ShareAlike 4.0 International licence (CC BY-SA 4.0):
+https://creativecommons.org/licenses/by-sa/4.0/
+
+The underlying data is DrugCentral (University of New Mexico),
+itself CC BY-SA 4.0 — see notes/DATA_SOURCES.md for the full
+provenance and licence record of every source consulted.
+
+Free software and free data, given away. If you build on it, keep it free.
