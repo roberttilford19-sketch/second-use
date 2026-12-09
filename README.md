@@ -70,19 +70,29 @@ queries and their full captured outputs.
 ## How the ranking works (and what it is worth)
 
 A condition's signature weights each target by the number of labelled
-drugs that hit it. A candidate's score is the sum of those weights over
-the targets it shares with the signature. This is a deliberately simple,
-fully explainable heuristic: every number in the output can be traced to
-named drugs, named targets, and named records. It is one real method
-among several in the repurposing literature (others use gene-expression
-signatures, molecular docking, and knowledge graphs — all needing data
-or machinery this free v1 does not carry).
+drugs that hit it. A candidate's raw overlap is the sum of those weights
+over the targets it shares with the signature, and its ranking score is
+that overlap **normalised by the candidate's total recorded target
+count**, so a drug is not rewarded merely for having been screened
+against a large panel of targets. Both numbers are printed for every
+candidate. This is a deliberately simple, fully explainable heuristic:
+every number in the output can be traced to named drugs, named targets,
+and named records. It is one real method among several in the
+repurposing literature (others use gene-expression signatures,
+molecular docking, and knowledge graphs — all needing data or machinery
+this free v1 does not carry).
 
 ## Limitations — read before believing any output
 
-1. **Promiscuity bias.** Raw scores reward drugs with many recorded
-   targets (broad kinase inhibitors especially). Judge the shared
-   targets, not just the score.
+1. **Promiscuity bias (partly corrected).** Candidate ranking now
+   divides the raw overlap by the drug's total recorded target count,
+   so panel size alone cannot win (in the first version a topical
+   antifungal topped the hypertension candidates on panel breadth
+   alone). Normalisation is a blunt correction, not a cure: it also
+   discounts genuinely broad drugs, so the report prints the raw
+   overlap beside the normalised score, and names the largest absolute
+   overlaps that fall outside the ranking. Judge the shared targets,
+   not just either score.
 2. **FAERS signals are confounded.** Spontaneous reports reflect the
    diseases of the people taking a drug as well as the drug's effects.
    A signal is a statistical association, not a proven side effect.
